@@ -1,0 +1,331 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #f4f7f5;
+}
+
+.auth-shell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 82px);
+    padding: 48px 20px;
+    box-sizing: border-box;
+}
+
+.auth-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 42% 58%;
+    width: min(980px, 100%);
+    min-height: 560px;
+    overflow: hidden;
+    border: 1px solid #edf0ee;
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 24px 70px rgba(31, 52, 40, 0.12);
+}
+
+.auth-card > #chk {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.auth-visual {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 52px;
+    background: radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.18), transparent 24%), linear-gradient(145deg, #6fb881, #397d50);
+    color: #fff;
+}
+
+.visual-label {
+    align-self: flex-start;
+    margin-bottom: 22px;
+    padding: 7px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.auth-visual h1 {
+    margin: 0 0 16px;
+    font-size: 42px;
+    line-height: 1.12;
+    font-weight: 300;
+}
+
+.auth-visual h1 strong {
+    font-weight: 800;
+}
+
+.auth-visual p {
+    max-width: 360px;
+    margin: 0 0 28px;
+    color: rgba(255, 255, 255, 0.82);
+    line-height: 1.7;
+}
+
+.auth-visual ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.auth-visual li {
+    display: flex;
+    align-items: center;
+    margin-top: 12px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.auth-visual li span {
+    display: grid;
+    width: 24px;
+    height: 24px;
+    margin-right: 10px;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff;
+    color: #59ab6e;
+    font-size: 13px;
+}
+
+.auth-form-side {
+    position: relative;
+    padding: 38px 58px;
+    overflow: hidden;
+}
+
+.auth-tabs {
+    display: flex;
+    justify-content: flex-end;
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+.auth-tabs label {
+    position: relative;
+    margin: 0;
+    padding: 8px 0;
+    color: #9aa39e;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.auth-panels {
+    position: relative;
+    height: calc(100% - 58px);
+}
+
+.login-panel,
+.signup-panel {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.signup-panel {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(28px);
+}
+
+.auth-card #chk:checked ~ .auth-form-side .login-panel {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-28px);
+}
+
+.auth-card #chk:checked ~ .auth-form-side .signup-panel {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+}
+
+.auth-card #chk:checked ~ .auth-form-side .signup-tab,
+.auth-card:not(:has(#chk:checked)) .login-tab {
+    color: #59ab6e;
+}
+
+.auth-card #chk:checked ~ .auth-form-side .signup-tab::after,
+.auth-card:not(:has(#chk:checked)) .login-tab::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    background: #59ab6e;
+}
+
+.auth-form-side form {
+    width: 100%;
+}
+
+.form-heading {
+    margin-bottom: 28px;
+}
+
+.form-heading h2 {
+    margin: 0 0 8px;
+    color: #202c25;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.form-heading p {
+    margin: 0;
+    color: #87918c;
+    font-size: 15px;
+}
+
+.field {
+    margin-bottom: 18px;
+}
+
+.field label,
+.field-label-row label {
+    display: block;
+    margin-bottom: 8px;
+    color: #39443f;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.field-label-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+.field-label-row a {
+    color: #59ab6e;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.auth-form-side input[type="text"],
+.auth-form-side input[type="email"],
+.auth-form-side input[type="password"] {
+    width: 100%;
+    height: 50px;
+    margin: 0;
+    padding: 0 16px;
+    border: 1px solid #dde5e0;
+    border-radius: 9px;
+    background: #fbfcfb;
+    color: #202c25;
+    font-size: 14px;
+}
+
+.auth-form-side input:focus {
+    border-color: #59ab6e;
+    outline: 3px solid rgba(89, 171, 110, 0.12);
+    background: #fff;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    margin: 4px 0 22px;
+    color: #69756f;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.remember input {
+    width: 16px;
+    height: 16px;
+    margin: 0 8px 0 0;
+    accent-color: #59ab6e;
+}
+
+.auth-form-side form > button {
+    width: 100%;
+    height: 52px;
+    margin: 0;
+    border: 0;
+    border-radius: 9px;
+    background: #59ab6e;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    box-shadow: 0 12px 24px rgba(89, 171, 110, 0.22);
+    cursor: pointer;
+}
+
+.auth-form-side form > button:hover {
+    background: #4a9960;
+}
+
+@media (max-width: 767.98px) {
+    .auth-shell {
+        align-items: flex-start;
+        padding: 24px 14px;
+    }
+
+    .auth-card {
+        grid-template-columns: 1fr;
+        min-height: 620px;
+    }
+
+    .auth-visual {
+        min-height: 170px;
+        padding: 28px;
+    }
+
+    .auth-visual h1 {
+        font-size: 30px;
+    }
+
+    .auth-visual p,
+    .auth-visual ul {
+        display: none;
+    }
+
+    .visual-label {
+        margin-bottom: 12px;
+    }
+
+    .auth-form-side {
+        padding: 22px 24px 28px;
+    }
+
+    .auth-tabs {
+        margin-bottom: 18px;
+    }
+
+    .form-heading {
+        margin-bottom: 18px;
+    }
+
+    .form-heading h2 {
+        font-size: 27px;
+    }
+
+    .field {
+        margin-bottom: 12px;
+    }
+
+    .auth-form-side input[type="text"],
+    .auth-form-side input[type="email"],
+    .auth-form-side input[type="password"] {
+        height: 46px;
+    }
+
+    .remember {
+        margin-bottom: 16px;
+    }
+}
