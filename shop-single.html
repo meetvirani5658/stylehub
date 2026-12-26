@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>StyleHub - Product Details</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/templatemo.css">
+    <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg navbar-light">
+            <div class="container">
+                <a class="navbar-brand" href="index.html"><span class="brand-mark">S</span><span>StyleHub</span></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#templatemo_main_nav"><span class="navbar-toggler-icon"></span></button>
+                <div class="collapse navbar-collapse" id="templatemo_main_nav">
+                    <ul class="navbar-nav mx-lg-auto">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="shop.html">Shop</a></li>
+                        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    </ul>
+                    <div class="header-actions">
+                        <a class="header-icon" href="sign.html" aria-label="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.5 20c.7-4 3.2-6 7.5-6s6.8 2 7.5 6"></path></svg></a>
+                        <a class="header-icon header-cart" href="cart.html" aria-label="Shopping cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1.2 12H5.2L4 8Z"></path><path d="M8.5 9V6.5a3.5 3.5 0 0 1 7 0V9"></path></svg><span>0</span></a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="store-page">
+        <div class="container">
+            <a class="back-link" href="shop.html">&larr; Back to shop</a>
+            <div class="product-detail-card">
+                <div class="detail-image-wrap"><img id="detail-image" src="assets/img/shop_01.jpg" alt="Product"></div>
+                <div class="detail-content">
+                    <span class="detail-category">StyleHub Collection</span>
+                    <h1 id="detail-name">Oupidatat non</h1>
+                    <div class="detail-price" id="detail-price">&#8377;1000</div>
+                    <p>Designed for comfort and everyday style. This premium product combines quality materials with a clean, modern look.</p>
+                    <div class="detail-options">
+                        <label for="detail-size">Size</label>
+                        <select id="detail-size" class="form-control"><option>M</option><option>L</option><option>XL</option></select>
+                    </div>
+                    <div class="detail-actions">
+                        <button class="detail-cart" id="detail-cart" type="button">Add to cart</button>
+                        <button class="detail-wishlist" id="detail-wishlist" type="button" aria-label="Add to wishlist">&#9825;</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="assets/js/jquery-1.11.0.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/custom.js"></script>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const product = {
+            name: params.get('name') || 'Oupidatat non',
+            price: params.get('price') || '&#8377;1000',
+            image: params.get('image') || 'assets/img/shop_01.jpg'
+        };
+        document.getElementById('detail-name').textContent = product.name;
+        document.getElementById('detail-price').textContent = product.price;
+        document.getElementById('detail-image').src = product.image;
+        document.title = `${product.name} - StyleHub`;
+        document.getElementById('detail-cart').addEventListener('click', () => addToCart(product));
+        document.getElementById('detail-wishlist').addEventListener('click', (event) => toggleWishlist(product, event.currentTarget));
+    </script>
+</body>
+</html>

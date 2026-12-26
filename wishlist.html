@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>StyleHub - Wishlist</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/templatemo.css">
+    <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg navbar-light">
+            <div class="container">
+                <a class="navbar-brand" href="index.html"><span class="brand-mark">S</span><span>StyleHub</span></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#templatemo_main_nav"><span class="navbar-toggler-icon"></span></button>
+                <div class="collapse navbar-collapse" id="templatemo_main_nav">
+                    <ul class="navbar-nav mx-lg-auto">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+                        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    </ul>
+                    <div class="header-actions">
+                        <a class="header-icon" href="sign.html" aria-label="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.5 20c.7-4 3.2-6 7.5-6s6.8 2 7.5 6"></path></svg></a>
+                        <a class="header-icon header-cart" href="cart.html" aria-label="Shopping cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1.2 12H5.2L4 8Z"></path><path d="M8.5 9V6.5a3.5 3.5 0 0 1 7 0V9"></path></svg><span>0</span></a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main class="store-page">
+        <div class="container">
+            <div class="store-heading"><div><span>Your collection</span><h1>My Wishlist</h1></div></div>
+            <div class="store-grid" id="wishlist-grid"></div>
+        </div>
+    </main>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/custom.js"></script>
+    <script>
+        function renderWishlist() {
+            const grid = document.getElementById('wishlist-grid');
+            const items = readStore(wishlistKey);
+            grid.innerHTML = items.length ? items.map((item) => `
+                <article class="store-item">
+                    <img src="${item.image}" alt="${item.name}">
+                    <div><h2>${item.name}</h2><p>${item.price}</p>
+                    <button type="button" class="store-add" data-name="${item.name}">Add to cart</button>
+                    <button type="button" class="store-remove" data-name="${item.name}">Remove</button></div>
+                </article>`).join('') : '<div class="empty-state"><h2>Your wishlist is empty</h2><p>Save products while browsing the shop.</p><a href="shop.html">Explore products</a></div>';
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            renderWishlist();
+            document.getElementById('wishlist-grid').addEventListener('click', (event) => {
+                const button = event.target.closest('button');
+                if (!button) return;
+                const items = readStore(wishlistKey);
+                const item = items.find((entry) => entry.name === button.dataset.name);
+                if (!item) return;
+                if (button.classList.contains('store-add')) addToCart(item);
+                if (button.classList.contains('store-remove')) {
+                    writeStore(wishlistKey, items.filter((entry) => entry.name !== item.name));
+                    renderWishlist();
+                    showToast(`${item.name} removed from wishlist`);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
